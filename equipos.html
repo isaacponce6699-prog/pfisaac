@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Equipos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="menu">
+  <div class="logo-nav">⚽ FutWeb</div>
+  <div>
+    <a href="index.html">Inicio</a>
+    <a href="equipos.html">Equipos</a>
+    <a href="jugadores.html">Jugadores</a>
+  </div>
+</nav>
+
+<div class="container">
+  <h2 class="slide-up">Registrar Equipo</h2>
+
+  <form id="equipoForm" class="card-form fade-in">
+    <input type="text" id="nombreEquipo" placeholder="Nombre del equipo" required>
+    <input type="text" id="paisEquipo" placeholder="País" required>
+    <button type="submit">Guardar Equipo</button>
+  </form>
+
+  <ul id="listaEquipos" class="zoom-in"></ul>
+</div>
+
+<script src="script.js"></script>
+<script>
+  cargarEquipos();
+  document.getElementById("equipoForm").addEventListener("submit", guardarEquipo);
+</script>
+
+</body>
+</html>

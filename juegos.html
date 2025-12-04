@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Juego de Penales</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="menu">
+  <div class="logo-nav">⚽ FutWeb</div>
+  <div>
+    <a href="index.html">Inicio</a>
+    <a href="equipos.html">Equipos</a>
+    <a href="jugadores.html">Jugadores</a>
+    <a href="juego.html">Juego</a>
+  </div>
+</nav>
+
+<div class="container fade-in">
+  <h2>Tira un penal ⚽🥅</h2>
+  <p id="mensaje">Presiona ¡Tirar! para empezar</p>
+
+  <div class="cancha">
+    <div id="portero" class="portero"></div>
+    <div id="balon" class="balon"></div>
+  </div>
+
+  <button class="btn-jugar" onclick="tirarPenal()">🔥 ¡Tirar! 🔥</button>
+  <p>Goles: <span id="goles">0</span> | Atajadas: <span id="atajadas">0</span></p>
+</div>
+
+<script>
+let goles = 0;
+let atajadas = 0;
+
+function tirarPenal() {
+  let direccion = Math.random() < 0.5 ? "izq" : "der";
+  document.getElementById("portero").className = "portero " + direccion;
+
+  setTimeout(() => {
+    if (Math.random() < 0.6) {
+      goles++;
+      document.getElementById("mensaje").innerText = "⚽ ¡GOOOL! 🚀";
+      document.getElementById("balon").classList.add("gol");
+    } else {
+      atajadas++;
+      document.getElementById("mensaje").innerText = "🧤 ¡ATAJADÓN! 💥";
+      document.getElementById("balon").classList.add("atajada");
+    }
+
+    document.getElementById("goles").innerText = goles;
+    document.getElementById("atajadas").innerText = atajadas;
+
+    setTimeout(() => {
+      document.getElementById("balon").classList.remove("gol", "atajada", "gol");
+      document.getElementById("balon").className = "balon";
+      document.getElementById("balon").classList.add("balon");
+    }, 700);
+  }, 500);
+}
+</script>
+
+</body>
+</html>

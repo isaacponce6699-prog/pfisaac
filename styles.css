@@ -1,0 +1,174 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Poppins, sans-serif;
+  background: #000000;
+  color: rgb(0, 38, 255);
+  text-align: center;
+}
+
+.menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #006eff;
+  padding: 15px 30px;
+  position: sticky;
+  top: 0;
+  animation: slideDown 1s ease;
+}
+
+.logo-nav {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.menu a {
+  color: #000000;
+  margin-left: 20px;
+  text-decoration: none;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.menu a:hover {
+  color: rgb(0, 132, 255);
+  transform: scale(1.2);
+}
+
+.container { margin-top: 30px; }
+
+.card-form {
+  background: #0099ff15;
+  padding: 20px;
+  width: 320px;
+  margin: auto;
+  border-radius: 12px;
+  box-shadow: 0 0 15px #00000055;
+  transition: 0.3s;
+}
+
+.card-form:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #0066ffaa;
+}
+
+.card-form input {
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  outline: none;
+  font-size: 16px;
+}
+
+.card-form button {
+  background: #0077ff;
+  color: black;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card-form button:hover {
+  background: #0066ff;
+  transform: scale(1.1);
+}
+
+table {
+  width: 90%;
+  margin: 20px auto;
+  background: #002fff10;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 2px solid #000000;
+}
+
+.escudo {
+  width: 40px;
+  height: 40px;
+  animation: rotate 4s linear infinite;
+}
+
+.logos img {
+  width: 70px;
+  height: 70px;
+  margin: 15px;
+  animation: bounce 2s infinite alternate;
+  filter: drop-shadow(0 0 10px #0099ffaa);
+}
+
+/* 🔥 Animaciones */
+@keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-15px); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes rotate { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes slideDown { from { transform: translateY(-30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.fade-in { animation: fadeIn 1.5s ease; }
+.slide-up { animation: slideUp 1.2s ease; }
+.zoom-in { animation: zoomIn 1.3s ease; }
+
+/* ⚽ MINI JUEGO DISEÑO */
+.cancha {
+  position: relative;
+  width: 300px;
+  height: 180px;
+  background: #0a5d0a;
+  border: 4px solid white;
+  border-radius: 12px;
+  margin: 20px auto;
+  overflow: hidden;
+}
+
+.portero {
+  position: absolute;
+  top: 20px;
+  left: 120px;
+  width: 60px;
+  height: 90px;
+  background: white;
+  border-radius: 8px;
+  transition: 0.4s;
+}
+
+.portero.izq { transform: translateX(-80px); }
+.portero.der { transform: translateX(80px); }
+
+.balon {
+  position: absolute;
+  bottom: 10px;
+  left: 130px;
+  width: 40px;
+  height: 40px;
+  background: #00dd00;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.balon.gol { transform: translateY(-140px) scale(0.7); }
+.balon.atajada { transform: translateY(-120px) translateX(-30px) rotate(-360deg); }
+
+.btn-jugar {
+  background: #7fff7f;
+  padding: 12px 34px;
+  font-size: 18px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn-jugar:hover { transform: scale(1.1); box-shadow: 0 0 20px #00ff00; }
+
+

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Jugadores</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="menu">
+  <div class="logo-nav">⚽ FutWeb</div>
+  <div>
+    <a href="index.html">Inicio</a>
+    <a href="equipos.html">Equipos</a>
+    <a href="jugadores.html">Jugadores</a>
+  </div>
+</nav>
+
+<div class="container">
+  <h2 class="slide-up">Registrar Jugador</h2>
+
+  <form id="jugadorForm" class="card-form fade-in">
+    <input type="text" id="nombreJugador" placeholder="Nombre del jugador" required>
+    <input type="number" id="edadJugador" placeholder="Edad" required>
+    <button type="submit">Guardar Jugador</button>
+  </form>
+
+  <ul id="listaJugadores" class="zoom-in"></ul>
+</div>
+
+<script src="script.js"></script>
+<script>
+  cargarJugadores();
+  document.getElementById("jugadorForm").addEventListener("submit", guardarJugador);
+</script>
+
+</body>
+</html>
